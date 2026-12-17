@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const {
-    getNewProducts, getFeaturedProducts
+    getNewProducts, getFeaturedProducts, getProductForListing
 } = require("../handlers/product-handler");
 const { getCategories } = require('../handlers/category-handler');
 
@@ -20,5 +20,11 @@ router.get("/categories", async (_req, res) => {
     let categories = await getCategories();
     res.send(categories);
 })
+
+// router.get("/products", async (req, res) => {
+//     let {serchTerm,categoryId}
+ 
+    
+// })
 
 module.exports = router;

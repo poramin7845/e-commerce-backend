@@ -11,7 +11,7 @@ async function addProduct(model) {
 async function updateProduct(id, model) {
     await Product.findByIdAndUpdate(id, model);
     return;
-} 
+}
 
 async function deleteProduct(id) {
     await Product.findByIdAndDelete(id);
@@ -30,17 +30,50 @@ async function getProduct(id) {
 
 async function getNewProducts() {
     let newProducts = await Product.find({
-        isNewProduct:true
+        isNewProduct: true
     });
     return newProducts.map((x) => x.toObject());
 }
 async function getFeaturedProducts() {
     let featuredProducts = await Product.find({
-        isFeatured:true
+        isFeatured: true
     });
     return featuredProducts.map((x) => x.toObject());
 }
 
+async function getProductForListing(serchTerm, categoryId, page, pageSize, sortBy, sortOrder) {
+    let quryFilter = {};
+    if(!sortBy){
+        
+    }
+     if(!sortOrder){
+        
+
+
+        
+    }
+    if (serchTerm) {
+        name: serchTerm;
+    }
+   
+    if (categoryId) {
+        categoryId: categoryId;
+    }
+    const products = await Product.find(quryFilter)
+        .sort({
+            sortBy: sortOrder,
+        })
+        .skip((page - 1) * pageSize)
+        .limit(pageSize);
+    return products.map((x) => x.toObject());
+}
 module.exports = {
- addProduct,updateProduct,deleteProduct,getAllProducts,getProduct,getNewProducts,getFeaturedProducts
+    addProduct,
+    updateProduct,
+    deleteProduct,
+    getAllProducts,
+    getProduct,
+    getNewProducts,
+    getFeaturedProducts,
+    getProductForListing
 }
